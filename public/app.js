@@ -107,8 +107,9 @@
   };
 
   // ---------- formatting ----------
-  const fmtDate = (iso) =>
-    iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  // English like the rest of the UI, so dates never mix languages (e.g. "2026年11月25日").
+  const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const fmtDate = (iso) => (iso ? dateFormat.format(new Date(iso)) : '');
 
   function fmtAuthors(authors, max = 4) {
     if (authors.length <= max) return authors.join(', ');
