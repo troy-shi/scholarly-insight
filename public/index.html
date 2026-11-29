@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scholarly Insight</title>
+  <meta name="description" content="Search, browse and save scholarly articles from arXiv.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia,serif'>S</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/search">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">Scholarly Insight</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/search" data-tab="search">Search</a>
+      <a href="#/latest" data-tab="latest">Latest</a>
+      <a href="#/following" data-tab="following">Following <span class="count" id="following-count"></span></a>
+      <a href="#/saved" data-tab="saved">Saved <span class="count" id="saved-count"></span></a>
+      <a href="#/history" data-tab="history">History</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Search -->
+    <section id="view-search" class="view" hidden>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="search-row">
+          <input id="f-q" name="q" type="search" placeholder="Search arXiv, e.g. graph neural networks" aria-label="Keywords">
+          <button type="submit" class="btn primary">Search</button>
+        </div>
+        <details class="advanced" id="advanced">
+          <summary>Filters</summary>
+          <div class="filters">
+            <label>Title contains<input id="f-title" name="title" type="text" placeholder="e.g. attention"></label>
+            <label>Author<input id="f-author" name="author" type="text" placeholder="e.g. Hinton"></label>
+            <label>Category<select id="f-category" name="category"><option value="">Any category</option></select></label>
+            <label>Submitted from<input id="f-from" name="from" type="date"></label>
+            <label>Submitted to<input id="f-to" name="to" type="date"></label>
+            <label>Sort by
+              <select id="f-sort" name="sort">
+                <option value="relevance">Relevance</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="updated">Recently updated</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </form>
+      <div class="status-row">
+        <div id="search-status" class="status" role="status"></div>
+        <span id="search-follow"></span>
+      </div>
+      <ol id="search-results" class="results"></ol>
+      <div id="search-pager" class="pager"></div>
+    </section>
+
+    <!-- Latest -->
+    <section id="view-latest" class="view" hidden>
+      <h1 class="view-title">Latest papers by field</h1>
+      <div id="category-chips" class="chips"></div>
+      <div class="status-row">
+        <div id="latest-status" class="status" role="status"></div>
+        <span id="latest-follow"></span>
+      </div>
+      <ol id="latest-results" class="results"></ol>
+      <div id="latest-pager" class="pager"></div>
+    </section>
+
+    <!-- Following -->
+    <section id="view-following" class="view" hidden>
+      <h1 class="view-title">Following</h1>
+      <div id="following-status" class="status" role="status"></div>
+      <ol id="following-results" class="results"></ol>
+    </section>
+
+    <!-- Saved -->
+    <section id="view-saved" class="view" hidden>
+      <div class="view-head">
+        <h1 class="view-title">Saved papers</h1>
+        <button class="btn ghost" id="export-saved" type="button">Export BibTeX</button>
+      </div>
+      <div id="saved-status" class="status"></div>
+      <ol id="saved-results" class="results"></ol>
+    </section>
+
+    <!-- History -->
+    <section id="view-history" class="view" hidden>
+      <div class="view-head">
+        <h1 class="view-title">Reading history</h1>
+        <button class="btn ghost" id="clear-history" type="button">Clear history</button>
+      </div>
+      <div id="history-status" class="status"></div>
+      <ol id="history-results" class="results"></ol>
+    </section>
+  </main>
+
+  <!-- Paper detail drawer -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="d-title" role="dialog">
+    <button class="icon-btn close" id="drawer-close" aria-label="Close">&times;</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    Data from the <a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noopener">arXiv API</a>.
+    Thank you to arXiv for use of its open access interoperability.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

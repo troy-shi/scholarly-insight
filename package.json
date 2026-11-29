@@ -1,0 +1,20 @@
+{
+  "name": "scholarly-insight",
+  "version": "1.0.0",
+  "description": "Search, browse and save scholarly articles from arXiv",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.3",
+    "fast-xml-parser": "^4.5.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
