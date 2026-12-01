@@ -6,6 +6,9 @@
   <title>Scholarly Insight</title>
   <meta name="description" content="Search, browse and save scholarly articles from arXiv.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia,serif'>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,6 +29,10 @@
   <main class="container">
     <!-- Search -->
     <section id="view-search" class="view" hidden>
+      <div class="hero">
+        <h1>Find, read and keep up with research.</h1>
+        <p>Search more than 2 million open-access papers on arXiv by keyword, author, field and date.</p>
+      </div>
       <form id="search-form" class="search-form" autocomplete="off">
         <div class="search-row">
           <input id="f-q" name="q" type="search" placeholder="Search arXiv, e.g. graph neural networks" aria-label="Keywords">
@@ -37,8 +44,8 @@
             <label>Title contains<input id="f-title" name="title" type="text" placeholder="e.g. attention"></label>
             <label>Author<input id="f-author" name="author" type="text" placeholder="e.g. Hinton"></label>
             <label>Category<select id="f-category" name="category"><option value="">Any category</option></select></label>
-            <label>Submitted from<input id="f-from" name="from" type="date"></label>
-            <label>Submitted to<input id="f-to" name="to" type="date"></label>
+            <label>Submitted from<input id="f-from" name="from" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+            <label>Submitted to<input id="f-to" name="to" placeholder="YYYY-MM-DD" maxlength="10" inputmode="numeric" autocomplete="off"></label>
             <label>Sort by
               <select id="f-sort" name="sort">
                 <option value="relevance">Relevance</option>

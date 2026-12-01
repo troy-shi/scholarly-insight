@@ -347,26 +347,21 @@
     }
 
     const hasQuery = ['q', 'title', 'author', 'category'].some((k) => params[k]);
+    $('#view-search').classList.toggle('idle', !hasQuery);
     $('#search-follow').replaceChildren(hasQuery ? followButton(params) : '');
     if (!hasQuery) {
-      $('#search-status').textContent = '';
-      $('#search-pager').replaceChildren();
-      $('#search-results').replaceChildren(
+      $('#search-status').replaceChildren(
         h(
-          'li',
-          { class: 'empty' },
-          h('p', {}, 'Search more than 2 million open-access papers on arXiv.'),
-          h(
-            'p',
-            {},
-            'Try: ',
-            ['large language models', 'diffusion models', 'quantum error correction'].map((s, i) => [
-              i ? ' · ' : '',
-              h('a', { href: `#/search?q=${encodeURIComponent(s)}` }, s),
-            ])
+          'div',
+          { class: 'suggest' },
+          'Try',
+          ['large language models', 'diffusion models', 'quantum error correction'].map((s) =>
+            h('a', { href: `#/search?q=${encodeURIComponent(s)}` }, s)
           )
         )
       );
+      $('#search-pager').replaceChildren();
+      $('#search-results').replaceChildren();
       return;
     }
     runQuery({
@@ -549,13 +544,29 @@
     const params = Object.fromEntries(new URLSearchParams(query));
     document.querySelectorAll('.view').forEach((v) => (v.hidden = v.id !== `view-${currentTab}`));
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === currentTab));
+    movePill();
     VIEWS[currentTab](params);
+  }
+
+  // Slide the shared highlight pill under the active tab.
+  function movePill() {
+    const tabs = $('.tabs');
+    const a = tabs.querySelector('a.active');
+    const set = (k, v) => tabs.style.setProperty(k, v);
+    set('--pill-o', a ? '1' : '0');
+    if (!a) return;
+    set('--pill-x', `${a.offsetLeft}px`);
+    set('--pill-y', `${a.offsetTop}px`);
+    set('--pill-w', `${a.offsetWidth}px`);
+    set('--pill-h', `${a.offsetHeight}px`);
+    requestAnimationFrame(() => tabs.classList.add('ready'));
   }
 
   function updateBadges() {
     const fresh = follows.all().reduce((sum, f) => sum + f.fresh, 0);
     $('#following-count').textContent = fresh || '';
     $('#saved-count').textContent = saved.all().length || '';
+    movePill(); // a count changes the tab's width
   }
 
   // ---------- init ----------
@@ -595,6 +606,8 @@
     });
 
     window.addEventListener('hashchange', route);
+    window.addEventListener('resize', movePill);
+    document.fonts?.ready.then(movePill); // web fonts change tab widths
     updateBadges();
     route();
   }
